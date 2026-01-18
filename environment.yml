@@ -14,3 +14,5 @@ dependencies:
       - yfinance>=0.2.30
       - plotly>=5
       - kaleido
+      - anywidget
+      - ipywidgets
