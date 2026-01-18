@@ -1,0 +1,16 @@
+name: wil-bt
+channels:
+  - conda-forge
+dependencies:
+  - python=3.11
+  - pip
+  - numpy
+  - pandas
+  - numba
+  - llvmlite
+  - matplotlib
+  - pip:
+      - vectorbt==0.28.2
+      - yfinance>=0.2.30
+      - plotly>=5
+      - kaleido

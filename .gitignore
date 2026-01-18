@@ -1,0 +1,31 @@
+# Python
+__pycache__/
+*.py[cod]
+*.so
+*.dylib
+
+# Environments
+venv/
+.venv/
+env/
+conda-env/
+*.egg-info/
+
+# Jupyter
+.ipynb_checkpoints/
+
+# OS / IDE
+.DS_Store
+.vscode/
+.idea/
+
+# Data and outputs (do not commit)
+data/raw/
+data/processed/
+results/
+outputs/
+*.log
+
+# Secrets
+.env
+.env.*
