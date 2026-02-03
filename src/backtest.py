@@ -1,6 +1,8 @@
 import argparse
 import vectorbt as vbt
 from .data_loaders import load_price_from_csv
+from .long_only import long_only
+from .long_short import long_short
 
 def main():
     parser = argparse.ArgumentParser()
@@ -25,24 +27,9 @@ def main():
             end=args.end
         ).get("Close").dropna()
 
-    returns = price.pct_change()
-    entries = returns > 0
-    exits = returns < 0
+    long_only(price,args.tp,args.sl,args.fees)
 
-    portfolio = vbt.Portfolio.from_signals(
-        price,
-        entries=entries,
-        exits=exits,
-        tp_stop=args.tp,
-        sl_stop=args.sl,
-        fees=args.fees,
-        freq="1min"
-    )
-
-    print(portfolio.stats())
-
-    fig = portfolio.plot()
-    fig.show()
+    long_short(price,args.tp,args.sl,args.fees)
 
 
 

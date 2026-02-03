@@ -24,6 +24,7 @@ data/raw/
 data/processed/
 results/
 outputs/
+manage/
 *.log
 
 # Secrets
